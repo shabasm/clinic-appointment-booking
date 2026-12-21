@@ -1,0 +1,3 @@
+postgres_password   = "change_me"
+mysql_password      = "change_me"
+mysql_root_password = "change_me"
