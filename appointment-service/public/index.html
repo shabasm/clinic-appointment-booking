@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Appointments</title>
+</head>
+
+<body>
+  <a href="http://localhost:8000/static/index.html">Add a doctor</a>
+  <h1>Book Appointment</h1>
+  <form id="appointmentForm">
+    <p><label>Doctor ID <input name="doctorId" type="number" min="1" step="1" required></label></p>
+    <p><label>Patient name <input name="patientName" required></label></p>
+    <p><label>Slot <input name="slot" type="datetime-local" required></label></p>
+    <button type="submit">Book</button>
+  </form>
+  <pre id="result"></pre>
+
+  <h2>Appointments</h2>
+  <button type="button" id="listButton">List all appointments</button>
+  <pre id="list"></pre>
+
+  <script>
+    const form = document.getElementById("appointmentForm");
+    const result = document.getElementById("result");
+    const list = document.getElementById("list");
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = Object.fromEntries(new FormData(form));
+      data.doctorId = Number(data.doctorId);
+
+      try {
+        const response = await fetch("/appointments", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        result.textContent = response.status + "\n" + await response.text();
+        if (response.status === 201) form.reset();
+      } catch (error) {
+        result.textContent = "Request failed: " + error.message;
+      }
+    });
+
+    document.getElementById("listButton").addEventListener("click", async () => {
+      try {
+        const response = await fetch("/appointments");
+        const body = await response.json();
+        list.textContent = JSON.stringify(body, null, 2);
+      } catch (error) {
+        list.textContent = "Request failed: " + error.message;
+      }
+    });
+  </script>
+</body>
+
+</html>
