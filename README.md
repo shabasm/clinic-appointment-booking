@@ -75,15 +75,6 @@ kubectl rollout status deployment/appointment-service -n clinic
 
 The `port-forward` commands stop when the pods are replaced. Run them again.
 
-## Evidence
-
-```powershell
-New-Item -ItemType Directory -Force evidence
-kubectl get all,pvc -n clinic | Out-File -Encoding utf8 evidence/kubectl-get-all.txt
-```
-
-Test results are in `evidence/test-results.md`.
-
 ## Start Again (already set up)
 
 Start Docker Desktop first.
